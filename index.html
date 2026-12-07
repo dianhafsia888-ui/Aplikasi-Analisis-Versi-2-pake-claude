@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analisis PAS &amp; PTS</title>
+<meta name="description" content="Aplikasi analisis hasil PAS dan PTS: input jawaban siswa, analisis butir soal, remedial, rekap, dan ekspor Excel. Bisa dipakai offline.">
+<meta name="theme-color" content="#2f3fb8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Analisis PAS/PTS">
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('analisis_pas_pts_v1') || '{}');
+    var t = s && s.settings && s.settings.theme;
+    var dark = t === 'dark' || ((!t || t === 'auto') && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="app.css">
+<style id="pageStyle"></style>
+</head>
+<body class="locked">
+
+<div id="loginOverlay" class="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="login-mark" id="loginMark" aria-hidden="true"></div>
+      <h1 id="loginTitle">Analisis PAS &amp; PTS</h1>
+      <p>Masuk untuk membuka data analisis</p>
+    </div>
+    <form id="formLogin" autocomplete="on">
+      <div class="fld">
+        <label for="loginUser">Nama pengguna</label>
+        <input class="inp" id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="fld">
+        <label for="loginPass">Kata sandi</label>
+        <div class="pw">
+          <input class="inp" id="loginPass" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" id="togglePass" aria-label="Tampilkan kata sandi"></button>
+        </div>
+      </div>
+      <div id="loginErr" class="login-err hidden" role="alert"></div>
+      <button class="btn pri block" type="submit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<div id="app">
+  <aside class="sidebar" aria-label="Menu utama">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark" aria-hidden="true"></div>
+      <div><b>Analisis PAS &amp; PTS</b><span id="brandSub"></span></div>
+      <button id="drawerClose" type="button" aria-label="Tutup menu" data-act="menu-close">✕</button>
+    </div>
+    <nav class="nav" id="sideNav" aria-label="Halaman"></nav>
+    <div class="side-foot">
+      <div class="side-user" id="sideUser"></div>
+      <button type="button" id="installBtn" class="hidden" data-act="install"></button>
+      <button type="button" id="logoutBtn" data-act="logout"><span>Keluar</span></button>
+    </div>
+  </aside>
+  <div class="scrim" data-act="menu-close"></div>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="tb-title">
+        <button type="button" id="menuBtn" data-act="menu-open" aria-label="Buka menu">☰</button>
+        <h1 id="pageTitle">Beranda</h1>
+      </div>
+      <div class="tb-right">
+        <div class="seg" id="examSeg" role="group" aria-label="Jenis asesmen">
+          <button type="button" data-act="exam" data-type="PAS" aria-pressed="true">PAS</button>
+          <button type="button" data-act="exam" data-type="PTS" aria-pressed="false">PTS</button>
+        </div>
+        <select class="sel" id="semSel" aria-label="Semester">
+          <option value="Ganjil">Semester Ganjil</option>
+          <option value="Genap">Semester Genap</option>
+        </select>
+        <span class="period" id="periodInfo"></span>
+        <span class="net hidden" id="netInd" role="status"></span>
+        <span class="save-ind" id="saveInd" role="status" aria-live="polite"></span>
+        <button type="button" id="themeBtn" data-act="theme" aria-label="Ganti tema"></button>
+      </div>
+    </header>
+    <main class="main" id="view" tabindex="-1"></main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi cepat"></nav>
+</div>
+
+<div class="update-bar hidden" id="updateBar" role="status">
+  <span>Versi baru tersedia.</span>
+  <button class="btn sm pri" type="button" id="updateBtn">Perbarui</button>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<div id="printRoot" aria-hidden="true"></div>
+
+<noscript><p style="padding:24px;font-family:sans-serif">Aplikasi ini membutuhkan JavaScript.</p></noscript>
+
+<script src="xlsx-lite.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="views2.js"></script>
+<script src="io.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
